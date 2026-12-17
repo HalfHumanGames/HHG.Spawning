@@ -5,6 +5,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEditor.EditorTools;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace HHG.Spawning.Editor
 {
@@ -29,7 +30,15 @@ namespace HHG.Spawning.Editor
             {
                 if (_manager == null)
                 {
-                    _manager = ObjectUtil.FindComponentInScene<SpawnManager>();
+                    foreach (GameObject root in SceneManager.GetActiveScene().GetRootGameObjects())
+                    {
+                        _manager = root.GetComponentInChildren<SpawnManager>(true);
+
+                        if (_manager != null)
+                        {
+                            break;
+                        }
+                    }
                 }
                 return _manager;
             }
